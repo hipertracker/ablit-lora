@@ -1,5 +1,10 @@
 # ablit-lora
 
+Hardening code against increasingly capable AI-driven attacks needs a model
+that takes part in security work, and stock models refuse many such requests.
+`ablit-lora` removes those refusals from a local model, switched on per request,
+so it can be used for that work.
+
 `ablit-lora` turns an abliteration edit file into a standard LoRA GGUF adapter
 for llama.cpp. Abliteration removes a model's habit of refusing requests by
 subtracting a direction from the output of certain layers.
