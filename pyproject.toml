@@ -1,0 +1,27 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ablit-lora"
+version = "0.1.0"
+description = "Convert abliteration edit files into LoRA GGUF adapters for llama.cpp"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = [
+    "gguf==0.19.0",
+    "numpy",
+]
+
+[project.scripts]
+ablit-lora = "ablit_lora.cli:main"
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["ablit_lora"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["real: checks a converted adapter against real base weights (opt-in, needs ABLIT_* env vars)"]

@@ -1,0 +1,6 @@
+.superpowers/
+tmp/
+.venv/
+__pycache__/
+*.gguf
+results/
